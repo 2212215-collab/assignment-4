@@ -1,0 +1,10 @@
+{
+  "contracts/student.sol": {
+    "__sources__": {
+      "contracts/student.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\ncontract StudentManagement {\r\n\r\n    struct Student {\r\n        uint id;\r\n        string name;\r\n        uint age;\r\n        string department;\r\n        bool exists;\r\n    }\r\n\r\n    mapping(uint => Student) public students;\r\n\r\n    // Add Student\r\n    function addStudent(\r\n        uint _id,\r\n        string memory _name,\r\n        uint _age,\r\n        string memory _department\r\n    ) public {\r\n\r\n        require(!students[_id].exists, \"Student already exists\");\r\n\r\n        students[_id] = Student(\r\n            _id,\r\n            _name,\r\n            _age,\r\n            _department,\r\n            true\r\n        );\r\n    }\r\n\r\n    // Update Student\r\n    function updateStudent(\r\n        uint _id,\r\n        string memory _name,\r\n        uint _age,\r\n        string memory _department\r\n    ) public {\r\n\r\n        require(students[_id].exists, \"Student does not exist\");\r\n\r\n        students[_id].name = _name;\r\n        students[_id].age = _age;\r\n        students[_id].department = _department;\r\n    }\r\n\r\n    // Get Student\r\n    function getStudent(uint _id)\r\n        public\r\n        view\r\n        returns (\r\n            uint,\r\n            string memory,\r\n            uint,\r\n            string memory\r\n        )\r\n    {\r\n\r\n        require(students[_id].exists, \"Student does not exist\");\r\n\r\n        Student memory s = students[_id];\r\n\r\n        return (\r\n            s.id,\r\n            s.name,\r\n            s.age,\r\n            s.department\r\n        );\r\n    }\r\n}",
+        "file": "contracts/student.sol"
+      }
+    }
+  }
+}
